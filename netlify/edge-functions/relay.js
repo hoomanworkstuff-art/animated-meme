@@ -1,3 +1,4 @@
+//testing relay and port
 const TARGET_BASE = (Netlify.env.get("TARGET_DOMAIN") || "").replace(/\/$/, "");
 
 const STRIP_HEADERS = new Set([
@@ -27,7 +28,7 @@ export default async function handler(request) {
 
     const headers = new Headers();
     let clientIp = null;
-
+//getting key and authentication
     for (const [key, value] of request.headers) {
       const k = key.toLowerCase();
       if (STRIP_HEADERS.has(k)) continue;
@@ -66,7 +67,7 @@ export default async function handler(request) {
       if (key.toLowerCase() === "transfer-encoding") continue;
       responseHeaders.set(key, value);
     }
-
+//brrrrrrrrrrrrrr
     return new Response(upstream.body, {
       status: upstream.status,
       headers: responseHeaders,
